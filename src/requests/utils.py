@@ -479,6 +479,14 @@ def parse_dict_header(value: str) -> dict[str, str | None]:
     return result
 
 
+def is_sftp(url: str) -> bool:
+    try:
+        parsed = urlparse(url)
+    except ValueError:
+        return False
+    return parsed.scheme.lower() == "sftp"
+
+
 # From mitsuhiko/werkzeug (used with permission).
 def unquote_header_value(value: str, is_filename: bool = False) -> str:
     r"""Unquotes a header value.  (Reversal of :func:`quote_header_value`).
