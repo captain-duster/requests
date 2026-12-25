@@ -165,6 +165,23 @@ def dict_to_sequence(
     return d
 
 
+def is_ftps_url(url: str) -> bool:
+    """Returns True if the given URL uses the FTPS scheme, False otherwise.
+
+    Raises a ValueError if the URL is invalid, scheme-less, or malformed.
+    """
+    try:
+        parsed = urlparse(url)
+    except ValueError as e:
+        raise ValueError(f"Invalid URL {url!r}: {e}") from e
+
+    scheme = parsed.scheme
+    if not scheme:
+        raise ValueError(f"URL {url!r} does not contain a scheme")
+
+    return scheme.lower() == "ftps"
+
+
 def super_len(o: Any) -> int:
     total_length = None
     current_position = 0
