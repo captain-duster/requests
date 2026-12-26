@@ -28,6 +28,7 @@ from requests.utils import (
     guess_json_utf,
     is_ftp_url,
     is_ipv4_address,
+    is_secure_url,
     is_valid_cidr,
     iter_slices,
     parse_dict_header,
@@ -333,6 +334,20 @@ class TestIsFtpUrl:
     )
     def test_invalid(self, value):
         assert not is_ftp_url(value)
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    (
+        ("https://example.com", True),
+        ("HTTPS://example.com", True),
+        ("http://example.com", False),
+        ("", False),
+        (None, False),
+    ),
+)
+def test_is_secure_url(value, expected):
+    assert is_secure_url(value) is expected
 
 
 class TestAddressInNetwork:
