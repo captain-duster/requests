@@ -154,6 +154,18 @@ def is_ftp_url(url: str) -> bool:
     return scheme in ("ftp", "ftps")
 
 
+def is_secure_url(url: Any) -> bool:
+    """Return True when the URL starts with the 'https' scheme.
+
+    The match is case-insensitive, so 'HTTPS://example.com' is treated as
+    secure. Non-string or empty inputs such as None or '' return False.
+
+    :param url: The URL to check.
+    :rtype: bool
+    """
+    return isinstance(url, str) and bool(url) and url.lower().startswith("https")
+
+
 def dict_to_sequence(
     d: _t.SupportsItems[Any, Any] | Iterable[tuple[Any, Any]],
 ) -> Iterable[tuple[Any, Any]]:
