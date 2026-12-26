@@ -242,6 +242,16 @@ class SessionRedirectMixin:
             else:
                 url = requote_uri(url)
 
+            # Never follow a redirect that downgrades an HTTPS request to
+            # plain HTTP, as this would expose traffic without TLS.
+            if (
+                urlparse(resp.url).scheme == "https"
+                and urlparse(url).scheme == "http"
+            ):
+                raise InvalidSchema(
+                    "Refusing to follow redirect from HTTPS to insecure HTTP."
+                )
+
             prepared_request.url = to_native_string(url)
 
             self.rebuild_method(prepared_request, resp)
