@@ -341,6 +341,14 @@ class HTTPAdapter(BaseAdapter):
             else:
                 conn.ca_cert_dir = cert_loc
         else:
+            if url.lower().startswith("https"):
+                warnings.warn(
+                    "TLS certificate verification is disabled for "
+                    f"{url}. This is insecure and exposes the connection "
+                    "to man-in-the-middle attacks.",
+                    RuntimeWarning,
+                    stacklevel=2,
+                )
             conn.cert_reqs = "CERT_NONE"
             conn.ca_certs = None
             conn.ca_cert_dir = None
