@@ -96,7 +96,15 @@ def _urllib3_request_context(
 
     cert_reqs = "CERT_REQUIRED"
     if verify is False:
-        cert_reqs = "CERT_NONE"
+        # Certificate verification can only be disabled explicitly via the
+        # REQUESTS_ALLOW_INSECURE_TLS environment variable; otherwise keep
+        # certificate validation enabled.
+        if os.environ.get("REQUESTS_ALLOW_INSECURE_TLS", "").lower() in (
+            "1",
+            "true",
+            "yes",
+        ):
+            cert_reqs = "CERT_NONE"
     elif isinstance(verify, str):
         if not os.path.isdir(verify):
             pool_kwargs["ca_certs"] = verify
