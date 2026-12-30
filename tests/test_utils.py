@@ -26,7 +26,9 @@ from requests.utils import (
     get_netrc_auth,
     guess_filename,
     guess_json_utf,
+    is_ftp_url,
     is_ipv4_address,
+    is_secure_url,
     is_valid_cidr,
     iter_slices,
     parse_dict_header,
@@ -307,6 +309,45 @@ class TestIsValidCIDR:
     )
     def test_invalid(self, value):
         assert not is_valid_cidr(value)
+
+
+class TestIsFtpUrl:
+    @pytest.mark.parametrize(
+        "value",
+        (
+            "ftp://ftp.example.com/",
+            "ftps://ftp.example.com/",
+        ),
+    )
+    def test_valid(self, value):
+        assert is_ftp_url(value)
+
+    @pytest.mark.parametrize(
+        "value",
+        (
+            "http://example.com/",
+            "https://example.com/",
+            "example.com",
+            "",
+            "/path/to/file",
+        ),
+    )
+    def test_invalid(self, value):
+        assert not is_ftp_url(value)
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    (
+        ("https://example.com", True),
+        ("HTTPS://example.com", True),
+        ("http://example.com", False),
+        ("", False),
+        (None, False),
+    ),
+)
+def test_is_secure_url(value, expected):
+    assert is_secure_url(value) is expected
 
 
 class TestAddressInNetwork:

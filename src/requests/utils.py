@@ -146,6 +146,41 @@ if sys.platform == "win32":
             return proxy_bypass_registry(host)
 
 
+def is_ftp_url(url: str) -> bool:
+    parsed = urlparse(url)
+    scheme = parsed.scheme
+    if not scheme:
+        return False
+    return scheme in ("ftp", "ftps")
+
+
+def is_secure_url(url: Any) -> bool:
+    """Return True when the URL starts with the 'https' scheme.
+
+    The match is case-insensitive, so 'HTTPS://example.com' is treated as
+    secure. Non-string or empty inputs such as None or '' return False.
+
+    :param url: The URL to check.
+    :rtype: bool
+    """
+    return isinstance(url, str) and bool(url) and url.lower().startswith("https")
+
+
+def is_ws_url(url: Any) -> bool:
+    """Return True when the URL uses the 'ws' or 'wss' scheme.
+
+    The match is case-insensitive, so 'WS://example.com' and
+    'WSS://example.com' are treated as websocket URLs. Non-string or empty
+    inputs such as None or '' return False.
+
+    :param url: The URL to check.
+    :rtype: bool
+    """
+    if not isinstance(url, str) or not url:
+        return False
+    return urlparse(url).scheme.lower() in ("ws", "wss")
+
+
 def dict_to_sequence(
     d: _t.SupportsItems[Any, Any] | Iterable[tuple[Any, Any]],
 ) -> Iterable[tuple[Any, Any]]:
