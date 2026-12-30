@@ -166,6 +166,21 @@ def is_secure_url(url: Any) -> bool:
     return isinstance(url, str) and bool(url) and url.lower().startswith("https")
 
 
+def is_ws_url(url: Any) -> bool:
+    """Return True when the URL uses the 'ws' or 'wss' scheme.
+
+    The match is case-insensitive, so 'WS://example.com' and
+    'WSS://example.com' are treated as websocket URLs. Non-string or empty
+    inputs such as None or '' return False.
+
+    :param url: The URL to check.
+    :rtype: bool
+    """
+    if not isinstance(url, str) or not url:
+        return False
+    return urlparse(url).scheme.lower() in ("ws", "wss")
+
+
 def dict_to_sequence(
     d: _t.SupportsItems[Any, Any] | Iterable[tuple[Any, Any]],
 ) -> Iterable[tuple[Any, Any]]:
