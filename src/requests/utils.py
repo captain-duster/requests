@@ -513,7 +513,10 @@ def is_sftp(url: str) -> bool:
         return False
     if parsed.scheme.lower() != "sftp":
         return False
-    return bool(parsed.hostname)
+    host = parsed.hostname
+    if not host or " " in host:
+        return False
+    return True
 
 
 # From mitsuhiko/werkzeug (used with permission).
