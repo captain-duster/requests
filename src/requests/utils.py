@@ -507,7 +507,7 @@ def parse_dict_header(value: str) -> dict[str, str | None]:
 
 
 def is_sftp(url: str) -> bool:
-    """A host with a space counts as no host."""
+    """A host with a space counts as no host (sftp only)."""
     try:
         parsed = urlparse(url)
     except ValueError:
