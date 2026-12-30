@@ -506,6 +506,20 @@ def parse_dict_header(value: str) -> dict[str, str | None]:
     return result
 
 
+def is_sftp(url: str) -> bool:
+    """A host with a space counts as no host (sftp only)."""
+    try:
+        parsed = urlparse(url)
+    except ValueError:
+        return False
+    if parsed.scheme.lower() != "sftp":
+        return False
+    host = parsed.hostname
+    if not host or " " in host:
+        return False
+    return True
+
+
 # From mitsuhiko/werkzeug (used with permission).
 def unquote_header_value(value: str, is_filename: bool = False) -> str:
     r"""Unquotes a header value.  (Reversal of :func:`quote_header_value`).
