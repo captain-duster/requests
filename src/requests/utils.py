@@ -476,7 +476,9 @@ def is_sftp(url: str) -> bool:
         parsed = urlparse(url)
     except ValueError:
         return False
-    return parsed.scheme.lower() == "sftp"
+    if parsed.scheme.lower() != "sftp":
+        return False
+    return bool(parsed.hostname)
 
 
 # From mitsuhiko/werkzeug (used with permission).
